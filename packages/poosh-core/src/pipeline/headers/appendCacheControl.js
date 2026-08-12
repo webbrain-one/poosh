@@ -14,6 +14,13 @@ function addMaxAgeDirective(directives, params) {
   }
 }
 
+function addSMaxAgeDirective(directives, params) {
+  if (params.sMaxAge) {
+    const sMaxAge = parseSeconds(params.sMaxAge, "headers.cache-control.sMaxAge");
+    directives.push(`s-maxage=${sMaxAge}`);
+  }
+}
+
 function addNoTransformDirective(directives, params) {
   if (params.noTransform) {
     directives.push("no-transform");
@@ -44,6 +51,7 @@ export default function appendCacheControl(file, options) {
 
   const directives = [];
   addMaxAgeDirective(directives, params);
+  addSMaxAgeDirective(directives, params);
   addCacheableDirective(directives, params);
   addNoTransformDirective(directives, params);
   addImmutableDirective(directives, params);
